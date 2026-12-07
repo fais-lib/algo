@@ -23,7 +23,7 @@ int partisi(int data[], int rendah, int tinggi) {
 // Fungsi 2: Rekursif kiri dan kanan
 void quickSort(int data[], int rendah, int tinggi) {
     if (rendah < tinggi) {
-        int p = partisi(data, rendah, tinggi);
+        int p = partisi(data, rendah, tinggi); //bikin variabel posisi pivot
         quickSort(data, rendah, p - 1);
         quickSort(data, p + 1, tinggi);
     }
