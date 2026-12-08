@@ -1,0 +1,96 @@
+#include <stdio.h>
+#include <time.h>
+
+int ukuran[] = {100, 200, 300};
+int data[300];
+int loop = 100000;
+
+int linearSearch(int arr[], int n, int target) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == target) return i;
+    }
+    return -1;
+}
+
+int binarySearch(int arr[], int n, int target) {
+    int kiri = 0;
+    int kanan = n - 1;
+
+    while (kiri <= kanan) {
+        int tengah = (kiri + kanan) / 2;
+        if (arr[tengah] == target) {
+            return tengah;
+        } else if (arr[tengah] < target) {
+            kiri = tengah + 1;
+        } else {
+            kanan = tengah - 1;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    printf("\n=== Pengujian untuk Target yang Sama : 30 (Indeks 29) ===\n");
+    printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
+    printf("---------------------------------------------------------\n");
+
+    for (int s = 0; s < 3; s++) {
+        int n = ukuran[s];
+
+        for (int i = 0; i < n; i++) {
+            data[i] = (i + 1) * 1;
+        }
+
+        int target = 30; // target ada di indeks ke-29
+        clock_t mulai, selesai;
+
+        mulai = clock();
+        for (int i = 0; i < loop; i++) {
+            linearSearch(data, n, target);
+        } 
+        selesai = clock();
+        double waktuLinear = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000;
+
+        mulai = clock();
+        for (int i = 0; i < loop; i++) {
+            binarySearch(data, n, target);
+        }
+        selesai = clock();
+        double waktuBinary = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000;
+
+        printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", n, waktuLinear, waktuBinary, n * sizeof(int));
+    }
+    
+    printf("\n");
+    printf("\n=== Pengujian untuk Worst Case, Target : n - 1 ===\n");
+    printf("\nN Data\t| Linear (ms)\t| Binary (ms)\t| Memori Terpakai\n");
+    printf("---------------------------------------------------------\n");
+
+    for (int s = 0; s < 3; s++) {
+        int n = ukuran[s];
+
+        for (int i = 0; i < n; i++) {
+            data[i] = (i + 1) * 1;
+        }
+
+        int target = data[n - 1];
+        clock_t mulai, selesai;
+
+        mulai = clock();
+        for (int i = 0; i < loop; i++) {
+            linearSearch(data, n, target);
+        } 
+        selesai = clock();
+        double waktuLinear = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000;
+
+        mulai = clock();
+        for (int i = 0; i < loop; i++) {
+            binarySearch(data, n, target);
+        }
+        selesai = clock();
+        double waktuBinary = ((double)(selesai - mulai) / CLOCKS_PER_SEC) * 1000;
+
+        printf("%d\t| %.4f\t| %.4f\t| %lu Bytes\n", n, waktuLinear, waktuBinary, n * sizeof(int));
+    }
+    return 0;
+}
