@@ -17,7 +17,7 @@ void bubbleSort(int arr[], int n) {
 void isiData(int arr[], int n) {
     srand(time(NULL)); // Mengatur bibit acak berdasarkan waktu saat ini agar angka selalu berubah
     for (int i = 0; i < n; i++) {
-        arr[i] = (rand() % 100) + 1; // Menghasilkan angka acak dari 1 sampai 100
+        arr[i] = (rand() % 20) + 1; // Menghasilkan angka acak dari 1 sampai 20
     }
 }
 
